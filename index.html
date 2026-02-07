@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      font-family: 'Comic Sans MS', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 32px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #adb5bd;
+      color: white;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+      color: #ff4d6d;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎶 BACKGROUND MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="nee-paata-madhuram.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <h1>Will you be my Valentine? 💕</h1>
+
+    <p id="msg">
+  Nuvvu naa life lo vachina best gift ❤️<br>
+  Nuvvu lekapothe nenu lenu
+</p>
+
+    <button id="yes" onclick="yesClick()">Yes ❤️</button>
+    <button id="no" onmouseover="moveNo()">No 😜</button>
+  </div>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.35;
+
+    let heartsStarted = false;
+
+    function yesClick() {
+      music.play(); // 🎵 BGM START
+
+      // 👇 THIS IS THE ONLY CHANGE YOU ASKED
+      document.getElementById("msg").innerHTML = "I Love You Chittoda ❤️";
+
+      if (!heartsStarted) {
+        heartsStarted = true;
+
+        setInterval(() => {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = Math.random() * 20 + 15 + "px";
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 5000);
+        }, 300);
+      }
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
